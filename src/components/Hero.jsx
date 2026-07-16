@@ -277,7 +277,7 @@ const Hero = () => {
           className="text-gray-300 text-lg md:text-xl max-w-4xl mx-auto mb-12 leading-relaxed"
         >
           Passionate frontend developer with{" "}
-          <span className="text-accent-blue-400 font-semibold">2+ years</span>{" "}
+          <span className="text-accent-blue-400 font-semibold">3+ years</span>{" "}
           of experience crafting beautiful, responsive web applications and
           mobile apps. I transform ideas into
           <span className="text-accent-blue-400 font-semibold">
@@ -339,7 +339,7 @@ const Hero = () => {
           </motion.a>
 
           <motion.a
-            href="https://drive.google.com/file/d/14oUpfBvMV-dY0hI81QlVcQSePKGaDyfO/view?usp=sharing"
+            href="https://drive.google.com/file/d/1I5_QxO7lSiJrNj8T0XYVpLwin0ih7AE_/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
