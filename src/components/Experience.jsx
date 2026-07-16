@@ -52,12 +52,36 @@ const Experience = () => {
 
   const experiences = [
     {
+      title: "React Native Developer",
+      company: "Select EG",
+      location: "Cairo, Egypt",
+      period: "September 2025 - Present",
+      type: "Full-time",
+      status: "current",
+      description:
+        "Building a React Native cybersecurity analytics app with interactive chart dashboards and data tables for security insights.",
+      achievements: [
+        "Designed and implemented diverse chart visualizations — bar, line, pie, area, and more — alongside data tables to surface security metrics and trends",
+        "Collaborated with the client's backend team to integrate APIs, align data contracts, and handle edge cases",
+        "Partnered with internal UI/UX and QA/testing teams to ship pixel-accurate screens and reduce regressions",
+      ],
+      technologies: [
+        "React Native",
+        "Typescript",
+        "Data Visualization",
+        "RESTful APIs",
+        "Unit Testing",
+      ],
+      icon: FaCode,
+      color: "from-blue-500 to-cyan-500",
+    },
+    {
       title: "Frontend Developer",
       company: "RDI",
       location: "Giza, Egypt",
-      period: "April 2025 - Present",
+      period: "October 2024 - September 2025",
       type: "Full-time",
-      status: "current",
+      status: "completed",
       description:
         "Building dynamic and responsive UIs, delivering polished user experiences aligned with design specifications.",
       achievements: [
@@ -75,24 +99,24 @@ const Experience = () => {
       icon: FaCode,
       color: "from-blue-500 to-cyan-500",
     },
-    {
-      title: "Mobile Developer",
-      company: "Ether Technology",
-      location: "Giza, Egypt",
-      period: "October 2024 - April 2025",
-      type: "Full-time",
-      status: "completed",
-      description:
-        "Worked on mobile applications using React Native and Expo, implementing new user flows and resolving bugs.",
-      achievements: [
-        "Used EAS for over-the-air updates and build distribution, streamlining the deployment process",
-        "Deployed apps to both the Google Play Store and App Store, complying with platform requirements",
-        "Improved app performance through native module optimization and efficient state management",
-      ],
-      technologies: ["React Native", "Expo", "EAS", "Mobile Development"],
-      icon: FaMobile,
-      color: "from-purple-500 to-pink-500",
-    },
+    // {
+    //   title: "Mobile Developer",
+    //   company: "Ether Technology",
+    //   location: "Giza, Egypt",
+    //   period: "October 2024 - April 2025",
+    //   type: "Full-time",
+    //   status: "completed",
+    //   description:
+    //     "Worked on mobile applications using React Native and Expo, implementing new user flows and resolving bugs.",
+    //   achievements: [
+    //     "Used EAS for over-the-air updates and build distribution, streamlining the deployment process",
+    //     "Deployed apps to both the Google Play Store and App Store, complying with platform requirements",
+    //     "Improved app performance through native module optimization and efficient state management",
+    //   ],
+    //   technologies: ["React Native", "Expo", "EAS", "Mobile Development"],
+    //   icon: FaMobile,
+    //   color: "from-purple-500 to-pink-500",
+    // },
     {
       title: "Frontend Developer",
       company: "Uniparticle",
@@ -206,7 +230,10 @@ const Experience = () => {
           animate={inView ? "visible" : "hidden"}
         >
           {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center mb-12 sm:mb-16 lg:mb-20">
+          <motion.div
+            variants={itemVariants}
+            className="text-center mb-12 sm:mb-16 lg:mb-20"
+          >
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={
@@ -232,7 +259,8 @@ const Experience = () => {
               Experience & Education
             </h2>
             <p className="text-gray-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
-              A timeline of my professional growth, education, and achievements in software development
+              A timeline of my professional growth, education, and achievements
+              in software development
             </p>
           </motion.div>
 
@@ -269,7 +297,10 @@ const Experience = () => {
                           whileHover={{ scale: 1.2 }}
                           className={`w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r ${exp.color} rounded-2xl flex items-center justify-center relative z-10 shadow-2xl mx-auto sm:mx-0`}
                         >
-                          <exp.icon size={18} className="text-white sm:w-6 sm:h-6" />
+                          <exp.icon
+                            size={18}
+                            className="text-white sm:w-6 sm:h-6"
+                          />
                           {exp.status === "current" && (
                             <motion.div
                               animate={{ scale: [1, 1.2, 1] }}
@@ -278,7 +309,9 @@ const Experience = () => {
                             />
                           )}
                         </motion.div>
-                        <div className={`absolute inset-0 bg-gradient-to-r ${exp.color} rounded-2xl blur-xl opacity-30`} />
+                        <div
+                          className={`absolute inset-0 bg-gradient-to-r ${exp.color} rounded-2xl blur-xl opacity-30`}
+                        />
                       </div>
 
                       {/* Enhanced Content */}
@@ -330,7 +363,9 @@ const Experience = () => {
                                     size={14}
                                     className="text-cyan-400 flex-shrink-0"
                                   />
-                                  <span className="text-sm sm:text-base">{exp.location}</span>
+                                  <span className="text-sm sm:text-base">
+                                    {exp.location}
+                                  </span>
                                 </div>
                               </div>
                             </div>
@@ -343,7 +378,10 @@ const Experience = () => {
                             {/* Achievements */}
                             <div className="mb-4 sm:mb-6">
                               <h5 className="text-white font-semibold mb-2 sm:mb-3 flex items-center gap-2 text-sm sm:text-base">
-                                <FaStar size={14} className="text-yellow-400 flex-shrink-0" />
+                                <FaStar
+                                  size={14}
+                                  className="text-yellow-400 flex-shrink-0"
+                                />
                                 Key Achievements
                               </h5>
                               <ul className="space-y-2 sm:space-y-3">
@@ -393,12 +431,20 @@ const Experience = () => {
             {/* Education & Additional Info */}
             <div className="space-y-6 sm:space-y-8">
               {/* Education */}
-              <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6">
+              <motion.div
+                variants={itemVariants}
+                className="space-y-4 sm:space-y-6"
+              >
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                   <div className="p-2 sm:p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl">
-                    <FaGraduationCap size={18} className="text-white sm:w-6 sm:h-6" />
+                    <FaGraduationCap
+                      size={18}
+                      className="text-white sm:w-6 sm:h-6"
+                    />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">Education</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white">
+                    Education
+                  </h3>
                 </div>
 
                 <motion.div
@@ -415,16 +461,28 @@ const Experience = () => {
                     </p>
                     <div className="space-y-2 sm:space-y-3 text-sm">
                       <div className="flex items-center gap-2 sm:gap-3 text-gray-400">
-                        <FaCalendarAlt size={12} className="text-purple-400 flex-shrink-0 sm:w-3.5 sm:h-3.5" />
-                        <span className="text-xs sm:text-sm">{education.period}</span>
+                        <FaCalendarAlt
+                          size={12}
+                          className="text-purple-400 flex-shrink-0 sm:w-3.5 sm:h-3.5"
+                        />
+                        <span className="text-xs sm:text-sm">
+                          {education.period}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2 sm:gap-3 text-gray-400">
-                        <FaMapMarkerAlt size={12} className="text-pink-400 flex-shrink-0 sm:w-3.5 sm:h-3.5" />
-                        <span className="text-xs sm:text-sm">{education.location}</span>
+                        <FaMapMarkerAlt
+                          size={12}
+                          className="text-pink-400 flex-shrink-0 sm:w-3.5 sm:h-3.5"
+                        />
+                        <span className="text-xs sm:text-sm">
+                          {education.location}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2 sm:gap-3">
                         <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex-shrink-0"></div>
-                        <span className="text-xs sm:text-sm text-gray-300">GPA: {education.gpa}</span>
+                        <span className="text-xs sm:text-sm text-gray-300">
+                          GPA: {education.gpa}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -432,7 +490,10 @@ const Experience = () => {
               </motion.div>
 
               {/* Expertise Areas */}
-              <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6">
+              <motion.div
+                variants={itemVariants}
+                className="space-y-4 sm:space-y-6"
+              >
                 <h3 className="text-xl sm:text-2xl font-bold text-white">
                   Expertise Areas
                 </h3>
@@ -442,22 +503,26 @@ const Experience = () => {
                     {
                       name: "Frontend Development",
                       color: "from-blue-500 to-cyan-500",
-                      description: "Building responsive, interactive user interfaces with modern frameworks",
+                      description:
+                        "Building responsive, interactive user interfaces with modern frameworks",
                     },
                     {
                       name: "Mobile Development",
                       color: "from-purple-500 to-pink-500",
-                      description: "Creating cross-platform mobile applications with React Native",
+                      description:
+                        "Creating cross-platform mobile applications with React Native",
                     },
                     {
                       name: "UI/UX Implementation",
                       color: "from-green-500 to-teal-500",
-                      description: "Translating designs into pixel-perfect, responsive experiences",
+                      description:
+                        "Translating designs into pixel-perfect, responsive experiences",
                     },
                     {
                       name: "API Integration",
                       color: "from-orange-500 to-red-500",
-                      description: "Connecting frontend applications with backend services",
+                      description:
+                        "Connecting frontend applications with backend services",
                     },
                   ].map((skill, index) => (
                     <motion.div
@@ -470,7 +535,9 @@ const Experience = () => {
                       className="p-3 sm:p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:border-white/20 transition-all duration-300 group"
                     >
                       <div className="flex items-start gap-2 sm:gap-3">
-                        <div className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-gradient-to-r ${skill.color} flex-shrink-0 mt-1`} />
+                        <div
+                          className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-gradient-to-r ${skill.color} flex-shrink-0 mt-1`}
+                        />
                         <div className="min-w-0 flex-1">
                           <h4 className="text-white font-medium text-sm sm:text-base lg:text-lg">
                             {skill.name}

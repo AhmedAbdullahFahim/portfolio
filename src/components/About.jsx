@@ -81,7 +81,7 @@ const About = () => {
   const achievements = [
     {
       icon: FaRocket,
-      number: "2+",
+      number: "3+",
       label: "Years Experience",
       desc: "Building modern web applications",
     },
@@ -130,8 +130,8 @@ const About = () => {
 
   const personalInfo = [
     { icon: FaUser, label: "Name", value: "Ahmed Abdullah Fahim" },
-    { icon: FaCalendarAlt, label: "Age", value: "25 Years" },
-    { icon: FaMapMarkerAlt, label: "Location", value: "Cairo, Egypt" },
+    { icon: FaCalendarAlt, label: "Age", value: "26 Years" },
+    { icon: FaMapMarkerAlt, label: "Location", value: "Giza, Egypt" },
     { icon: FaCode, label: "Role", value: "Frontend Developer" },
   ];
 
@@ -264,7 +264,7 @@ const About = () => {
                           Hey there! I'm Ahmed, a passionate frontend developer
                           with over{" "}
                           <span className="text-accent-blue-400 font-semibold">
-                            2 years of experience
+                            3 years of experience
                           </span>{" "}
                           creating beautiful and functional web applications. My
                           journey in tech started with curiosity about how
