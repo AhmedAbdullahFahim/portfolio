@@ -52,62 +52,61 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: "Glancers Platform",
+      title: "Honey Haraj Platform",
       description:
-        "A comprehensive application structure for two different types of users, maintaining protected routes for each type with responsive design and Arabic language support.",
-      category: "web",
+        "Freelance cross-platform auction product — a Next.js web app and React Native mobile app with real-time bidding, wallet and order management, and full RTL support.",
+      categories: ["web", "mobile"],
       technologies: [
-        "JavaScript",
+        "TypeScript",
+        "React",
         "Next.js",
-        "Redux Toolkit",
+        "React Native",
+        "Expo",
+        "Tanstack Query",
         "React Hook Form",
-        "SASS",
         "Tailwind CSS",
-        "Lottie",
-        "Framer Motion",
+        "SSE",
       ],
       features: [
-        "Responsive design with Arabic language support",
-        "Integrated with third-party Google Cloud Storage to build push notifications",
-        "Maintained with async and data uploading files",
-        "Multi-user role management system",
-        "Real-time notifications and updates",
-        "Advanced routing system for different user types",
+        "Delivered both a Next.js website and a React Native mobile app sharing the same auction, wallet, and order workflows",
+        "Architected a scalable multi-role auction platform with secure role-based authentication and protected routing",
+        "Developed real-time bidding and auction updates with live in-app notifications for time-sensitive events",
+        "Built end-to-end product submission, approval, wallet, order, and auction management workflows",
       ],
       links: {
         live: "#",
       },
       status: "featured",
-      icon: FaDesktop,
-      gradient: "from-blue-500 to-cyan-500",
+      icon: FaGlobe,
+      gradient: "from-amber-500 to-orange-500",
     },
     {
       id: 2,
-      title: "Server Management Platform",
+      title: "Sotoor — OCR Platform",
       description:
-        "Built using TypeScript, React, and Zustand for React Query. Features admin features enabling admins to manage user types: operators and administrators.",
+        "Built at RDI — an OCR platform with role-based access, AI model integration, and real-time document processing.",
       category: "web",
       technologies: [
         "TypeScript",
         "React",
-        "Zustand",
         "React Query",
+        "React Hook Form",
+        "Tailwind CSS",
         "Radix UI",
+        "SSE",
       ],
       features: [
-        "Implemented functionality for operators to manually control or schedule tasks on assigned servers",
-        "Developed comprehensive admin features including user management, access control, log monitoring",
-        "Real-time server monitoring dashboard",
-        "Automated task scheduling system",
-        "Advanced permission and role-based access control",
-        "Server health monitoring with alerts and notifications",
+        "Built an OCR platform with role-based access for superadmins, organization admins, and standard users",
+        "Enabled document uploads with AI model selection, format output, and real-time SSE status updates",
+        "Used Radix UI to deliver a clean, accessible interface with editable document previews",
+        "Linked editor and document view to enable two-way text highlighting and interaction",
       ],
       links: {
         live: "#",
       },
-      status: "production",
+      status: "featured",
       icon: FaLaptopCode,
-      gradient: "from-purple-500 to-pink-500",
+      gradient: "from-violet-500 to-purple-500",
     },
     {
       id: 3,
@@ -140,6 +139,65 @@ const Projects = () => {
     },
     {
       id: 4,
+      title: "Server Management Platform",
+      description:
+        "Built using TypeScript, React, and Zustand for React Query. Features admin features enabling admins to manage user types: operators and administrators.",
+      category: "web",
+      technologies: [
+        "TypeScript",
+        "React",
+        "Zustand",
+        "React Query",
+        "Radix UI",
+      ],
+      features: [
+        "Implemented functionality for operators to manually control or schedule tasks on assigned servers",
+        "Developed comprehensive admin features including user management, access control, log monitoring",
+        "Real-time server monitoring dashboard",
+        "Automated task scheduling system",
+        "Advanced permission and role-based access control",
+        "Server health monitoring with alerts and notifications",
+      ],
+      links: {
+        live: "#",
+      },
+      status: "production",
+      icon: FaServer,
+      gradient: "from-purple-500 to-pink-500",
+    },
+    {
+      id: 5,
+      title: "Glancers Platform",
+      description:
+        "A comprehensive application structure for two different types of users, maintaining protected routes for each type with responsive design and Arabic language support.",
+      category: "web",
+      technologies: [
+        "JavaScript",
+        "Next.js",
+        "Redux Toolkit",
+        "React Hook Form",
+        "SASS",
+        "Tailwind CSS",
+        "Lottie",
+        "Framer Motion",
+      ],
+      features: [
+        "Responsive design with Arabic language support",
+        "Integrated with third-party Google Cloud Storage to build push notifications",
+        "Maintained with async and data uploading files",
+        "Multi-user role management system",
+        "Real-time notifications and updates",
+        "Advanced routing system for different user types",
+      ],
+      links: {
+        live: "#",
+      },
+      status: "featured",
+      icon: FaDesktop,
+      gradient: "from-blue-500 to-cyan-500",
+    },
+    {
+      id: 6,
       title: "Kazbana Kazabana",
       description:
         "Developed the entire UI of the application and added some filtering animations using Reanimated, adding different sounds to each step.",
@@ -167,7 +225,7 @@ const Projects = () => {
       gradient: "from-green-500 to-teal-500",
     },
     {
-      id: 5,
+      id: 7,
       title: "Nassab and AI Rajhi Family Apps",
       description:
         "Contributed in adding new features UI design and integrated with backend APIs. Refactored existing code for better performance.",
@@ -195,7 +253,7 @@ const Projects = () => {
       gradient: "from-orange-500 to-red-500",
     },
     {
-      id: 6,
+      id: 8,
       title: "AMAN Super App",
       description:
         "Contributed in adding new features UI design and integrated with backend APIs. Refactored existing code for better performance.",
@@ -213,10 +271,13 @@ const Projects = () => {
         live: "#",
       },
       status: "production",
-      icon: FaServer,
+      icon: FaCode,
       gradient: "from-indigo-500 to-purple-500",
     },
   ];
+
+  const getProjectCategories = (project) =>
+    project.categories || [project.category];
 
   const categories = [
     {
@@ -231,21 +292,25 @@ const Projects = () => {
       name: "Web Apps",
       icon: FaGlobe,
       color: "text-blue-400",
-      count: projects.filter((p) => p.category === "web").length,
+      count: projects.filter((p) => getProjectCategories(p).includes("web"))
+        .length,
     },
     {
       id: "mobile",
       name: "Mobile Apps",
       icon: FaMobile,
       color: "text-cyan-400",
-      count: projects.filter((p) => p.category === "mobile").length,
+      count: projects.filter((p) => getProjectCategories(p).includes("mobile"))
+        .length,
     },
   ];
 
   const filteredProjects =
     filter === "all"
       ? projects
-      : projects.filter((project) => project.category === filter);
+      : projects.filter((project) =>
+          getProjectCategories(project).includes(filter),
+        );
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -322,8 +387,8 @@ const Projects = () => {
                 inView
                   ? { scale: 1, rotate: 0 }
                   : isMobile
-                  ? { scale: 1 }
-                  : { scale: 0, rotate: -180 }
+                    ? { scale: 1 }
+                    : { scale: 0, rotate: -180 }
               }
               transition={{
                 duration: isMobile ? 0 : 0.8,
@@ -420,16 +485,17 @@ const Projects = () => {
                     <div className="flex items-center gap-2">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(
-                          project.status
+                          project.status,
                         )}`}
                       >
                         {project.status}
                       </span>
                       <div className="flex items-center gap-1">
-                        {project.category === "mobile" ? (
-                          <FaMobile size={14} className="text-cyan-400" />
-                        ) : (
+                        {getProjectCategories(project).includes("web") && (
                           <FaGlobe size={14} className="text-blue-400" />
+                        )}
+                        {getProjectCategories(project).includes("mobile") && (
+                          <FaMobile size={14} className="text-cyan-400" />
                         )}
                       </div>
                     </div>
